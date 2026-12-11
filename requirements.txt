@@ -1,0 +1,19 @@
+# ResearchMate AI — tested on Windows 11, Python 3.13 (2026-12-12).
+# All packages are open source and free; none requires a paid service.
+streamlit==1.68.0        # UI (Apache-2.0)
+chromadb==1.5.9          # local vector store + bundled ONNX MiniLM embedder (Apache-2.0)
+onnxruntime==1.32.0      # local embedding inference, pulled in by chromadb (MIT)
+tokenizers==0.23.3       # embedding tokenizer (Apache-2.0)
+numpy==2.5.5             # (BSD)
+pymupdf==2.2             # page-aware PDF extraction, page rendering, optional OCR hook (AGPL-3.0 / commercial)
+pandas==3.1.2            # tables (BSD)
+python-docx==1.2.0       # DOCX export + manuscript reading (MIT)
+reportlab==5.1.3         # PDF export (BSD)
+openpyxl==3.1.5          # XLSX export (MIT)
+requests==2.34.2         # Ollama HTTP API + optional academic APIs (Apache-2.0)
+python-dotenv==1.2.4     # optional .env configuration (BSD)
+psutil==7.2.2            # smoke-test resource reporting (BSD)
+pytest==9.2.0            # tests (MIT)
+
+# Optional, not installed by default (adds ~1.5 GB PyTorch):
+# sentence-transformers  # alternative embedding backend (Apache-2.0)

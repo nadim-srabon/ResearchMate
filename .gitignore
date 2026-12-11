@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.cache/
+researchmate-data/
+logs/smoke/run_*/
+logs/*.log
+logs/*.txt
+.streamlit/secrets.toml
+orphaned_files/

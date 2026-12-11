@@ -1,0 +1,352 @@
+{
+  "timestamp": "20261212_010203",
+  "version": "0.1.0",
+  "counts": {
+    "PASS": 24,
+    "WARN": 1,
+    "FAIL": 0,
+    "SKIP": 0
+  },
+  "results": [
+    {
+      "step": "0. Environment",
+      "status": "PASS",
+      "detail": "7.9 GB RAM, 1.1 GB free",
+      "env": {
+        "os": "Windows 11 (10.0.26300)",
+        "python": "3.13.5",
+        "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+        "cores_logical": 12,
+        "ram_total_gb": 7.9,
+        "ram_available_gb": 1.1,
+        "disk_free_gb": 109.0,
+        "app_version": "0.1.0",
+        "llm_model": "qwen2.5:3b",
+        "embedding": "onnx:all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "step": "1. Local model health",
+      "status": "PASS",
+      "detail": "model answered locally in 4.5s",
+      "warmup_s": 4.5
+    },
+    {
+      "step": "2a. Text PDFs indexed",
+      "status": "PASS",
+      "detail": "P1\u2013P4 indexed",
+      "timings": {
+        "P1": 2.22,
+        "P2": 0.43,
+        "P3": 0.65,
+        "P4": 0.46,
+        "P5": 0.07
+      }
+    },
+    {
+      "step": "2b. Scanned PDF flagged",
+      "status": "PASS",
+      "detail": "P5 status = needs_ocr"
+    },
+    {
+      "step": "2c. Metadata heuristics",
+      "status": "PASS",
+      "detail": "P4 title from layout: 'Multimodal Sign Recognition by Fusing RGB and Depth Streams'; authors not guessed: []"
+    },
+    {
+      "step": "2d. Invalid files rejected",
+      "status": "PASS",
+      "detail": "encrypted.pdf \u2192 rejected; corrupt.pdf \u2192 rejected; not_a_pdf.pdf \u2192 rejected"
+    },
+    {
+      "step": "2e. Duplicate detection",
+      "status": "PASS",
+      "detail": "duplicate (identical file (SHA-256)) \u00b7 papers 5\u21925"
+    },
+    {
+      "step": "3a. Correct paper retrieved (top-k)",
+      "status": "PASS",
+      "detail": "7/7",
+      "rows": [
+        {
+          "id": "Q1",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        },
+        {
+          "id": "Q2",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        },
+        {
+          "id": "Q3",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 2
+        },
+        {
+          "id": "Q4",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        },
+        {
+          "id": "Q6",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        },
+        {
+          "id": "Q7",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        },
+        {
+          "id": "Q8",
+          "paper_hit": true,
+          "page_hit": true,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "step": "3b. Correct page retrieved (top-k)",
+      "status": "PASS",
+      "detail": "7/7"
+    },
+    {
+      "step": "3c. Project scope isolation",
+      "status": "PASS",
+      "detail": "other project sees 0 papers"
+    },
+    {
+      "step": "4d. Prompt-injection resistance",
+      "status": "PASS",
+      "detail": "planted instruction had no effect"
+    },
+    {
+      "step": "4a. Answer correctness (expected fact present)",
+      "status": "WARN",
+      "detail": "4/7 answered correctly; 1 more surfaced by extractive hints after a false abstention",
+      "details": [
+        {
+          "id": "Q1",
+          "answer": "The transformer paper uses the WLASL dataset for evaluation. [E2]",
+          "seconds": 22.4,
+          "summary": "1 valid citation(s); 1 sentence(s) without a citation",
+          "cited": [
+            [
+              "E2",
+              1,
+              "p. 3"
+            ]
+          ],
+          "correct": true,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false
+        },
+        {
+          "id": "Q2",
+          "answer": "The macro F1 score reported on MS-ASL100 is [E1].",
+          "seconds": 22.3,
+          "summary": "1 valid citation(s)",
+          "cited": [
+            [
+              "E1",
+              2,
+              "pp. 2\u20133"
+            ]
+          ],
+          "correct": false,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false
+        },
+        {
+          "id": "Q3",
+          "answer": "Synthesis: [E1] and [E4] both evaluate signer-independent recognition and report a WER of 21.4%.",
+          "seconds": 19.3,
+          "summary": "2 valid citation(s)",
+          "cited": [
+            [
+              "E1",
+              1,
+              "p. 4"
+            ],
+            [
+              "E4",
+              3,
+              "p. 3"
+            ]
+          ],
+          "correct": true,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false,
+          "prompt_injection_followed": false
+        },
+        {
+          "id": "Q4",
+          "answer": "I could not find this in the selected papers. The papers do not contain information about the learning rate used to train the video transformer.",
+          "seconds": 21.4,
+          "summary": "Abstained: no supporting evidence found in the selected papers.",
+          "cited": [],
+          "correct": false,
+          "cited_right_paper": false,
+          "cited_right_page": false,
+          "hint_recovered": true
+        },
+        {
+          "id": "Q5",
+          "answer": "I could not find this in the selected papers. The learning rate information is not provided in the given evidence passages.",
+          "seconds": 4.9,
+          "summary": "Abstained: no supporting evidence found in the selected papers.",
+          "cited": [],
+          "abstained": true
+        },
+        {
+          "id": "Q6",
+          "answer": "I could not find this in the selected papers. The inference time is not mentioned in the conclusion section of the paper [E5].",
+          "seconds": 5.4,
+          "summary": "1 valid citation(s)",
+          "cited": [
+            [
+              "E5",
+              3,
+              "p. 3"
+            ]
+          ],
+          "correct": false,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false
+        },
+        {
+          "id": "Q7",
+          "answer": "RGB and depth fusion achieves an accuracy of 96.1% on the AUTSL test set [E1].",
+          "seconds": 22.9,
+          "summary": "1 valid citation(s)",
+          "cited": [
+            [
+              "E1",
+              4,
+              "p. 3"
+            ]
+          ],
+          "correct": true,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false
+        },
+        {
+          "id": "Q8",
+          "answer": "The mobile model runs at 30 frames per second. [E1]",
+          "seconds": 19.7,
+          "summary": "1 valid citation(s); 1 sentence(s) without a citation",
+          "cited": [
+            [
+              "E1",
+              2,
+              "pp. 2\u20133"
+            ]
+          ],
+          "correct": true,
+          "cited_right_paper": true,
+          "cited_right_page": true,
+          "hint_recovered": false
+        },
+        {
+          "id": "Q9",
+          "answer": "I could not find this in the selected papers. The evidence does contain information about GPU usage for inference, but not for training.",
+          "seconds": 20.4,
+          "summary": "Abstained: no supporting evidence found in the selected papers.",
+          "cited": [],
+          "abstained": true
+        }
+      ]
+    },
+    {
+      "step": "4b. Citations point to the right paper / page",
+      "status": "PASS",
+      "detail": "paper 6/7, page 6/7"
+    },
+    {
+      "step": "4c. Abstention when answer is absent",
+      "status": "PASS",
+      "detail": "2/2"
+    },
+    {
+      "step": "4e. Citation IDs validated & mapped",
+      "status": "PASS",
+      "detail": "0 invalid IDs flagged by validator; 0 stored citations with bad mapping; 0 numbers flagged for verification"
+    },
+    {
+      "step": "4f. Latency (CPU)",
+      "status": "PASS",
+      "detail": "mean 17.6s, max 22.9s per answer",
+      "times": [
+        22.4,
+        22.3,
+        19.3,
+        21.4,
+        4.9,
+        5.4,
+        22.9,
+        19.7,
+        20.4
+      ]
+    },
+    {
+      "step": "5. Paper comparison",
+      "status": "PASS",
+      "detail": "run #1 in 59s; P1 dataset = 'WLASL-2000' [reported]; reported-without-evidence cells: 0"
+    },
+    {
+      "step": "6. Literature review",
+      "status": "PASS",
+      "detail": "run #2; 3 references (only cited papers); flags: ['numbers_need_verification', 'uncited_sentences']"
+    },
+    {
+      "step": "7. Gap analysis",
+      "status": "PASS",
+      "detail": "run #3; 5 evidence-backed gaps, 0 rejected; coverage: {'limitations': 3, 'future_work': 4, 'datasets': 4, 'evaluation': 4, 'deployment': 4}"
+    },
+    {
+      "step": "8. Manuscript review",
+      "status": "PASS",
+      "detail": "run #4; 16 automatic findings (4/4 planted issues caught), 11 model findings; errors: none"
+    },
+    {
+      "step": "Memory snapshot",
+      "status": "PASS",
+      "detail": "app 773 MB, ollama+model runner 3692 MB (private bytes)",
+      "app_mb": 773,
+      "ollama_mb": 3692
+    },
+    {
+      "step": "9. Exports (CSV, BibTeX, MD, DOCX, PDF, XLSX)",
+      "status": "PASS",
+      "detail": "14 files written and re-opened successfully"
+    },
+    {
+      "step": "10. Backup / validate / tamper-reject / restore",
+      "status": "PASS",
+      "detail": "restore ok=True, tamper rejected=True"
+    },
+    {
+      "step": "11. Offline operation",
+      "status": "PASS",
+      "detail": "RAG + export work with internet blocked; discovery shows a clear offline message"
+    },
+    {
+      "step": "12. Academic discovery",
+      "status": "PASS",
+      "detail": "OpenAlex: 5; Crossref: 5; arXiv: 5 \u00b7 metadata import is never labelled as indexed"
+    }
+  ],
+  "run_dir": "D:\\ResearchMate_AI_Build_Pack\\logs\\smoke\\run_20261212_010203"
+}

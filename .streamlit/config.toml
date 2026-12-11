@@ -1,0 +1,12 @@
+[server]
+address = "127.0.0.1"      # local only
+maxUploadSize = 200
+headless = false
+
+[browser]
+gatherUsageStats = false   # no telemetry
+
+[theme]
+base = "light"
+primaryColor = "#2F5D8A"
+font = "sans serif"

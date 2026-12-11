@@ -1,0 +1,233 @@
+[    0.0s] ResearchMate AI 0.1.0 smoke test · run dir D:\ResearchMate_AI_Build_Pack\logs\smoke\run_20261212_010203
+[    0.0s] 
+[    0.0s] ===== 0. Environment =====
+[    0.8s]   os: Windows 11 (10.0.26300)
+[    0.8s]   python: 3.13.5
+[    0.8s]   cpu: AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD
+[    0.8s]   cores_logical: 12
+[    0.8s]   ram_total_gb: 7.9
+[    0.8s]   ram_available_gb: 1.1
+[    0.8s]   disk_free_gb: 109.0
+[    0.8s]   app_version: 0.1.0
+[    0.8s]   llm_model: qwen2.5:3b
+[    0.8s]   embedding: onnx:all-MiniLM-L6-v2
+[    0.8s] ✅ PASS 0. Environment: 7.9 GB RAM, 1.1 GB free
+[    0.8s] (step took 0.8s)
+[    0.8s] 
+[    0.8s] ===== 1. Local model health (Phase 0 exit criterion) =====
+[    0.8s]   status: Ollama OK — model 'qwen2.5:3b' available.; installed models: ['qwen2.5:3b']
+[    5.3s]   warm-up reply (4.5s incl. model load): 'Hello researcher! How can I assist you today?'
+[    5.3s] ✅ PASS 1. Local model health: model answered locally in 4.5s
+[    5.3s] (step took 4.5s)
+[    6.3s] 
+[    6.3s] ===== 2. Ingestion pipeline =====
+[    8.5s]   P1 rahman2022_transformer_islr.pdf: indexed in 2.22s · 8 chunks · title='Transformer-Based Isolated Sign Language Recognition on WLASL' · year=2022 · doi=10.5555/rm.test.0001 · quality=good
+[    9.0s]   P2 chen2021_mobile_realtime.pdf: indexed in 0.43s · 5 chunks · title='Real-Time Sign Language Recognition with Lightweight CNNs on Mobile Devices' · year=2021 · doi=10.5555/rm.test.0002 · quality=good
+[    9.6s]   P3 okafor2023_posegraph_csl.pdf: indexed in 0.65s · 6 chunks · title='Signer-Independent Continuous Sign Language Recognition with Pose Graphs' · year=2023 · doi=10.5555/rm.test.0003 · quality=good
+[   10.1s]   P4 silva2020_rgbd_fusion.pdf: indexed in 0.46s · 5 chunks · title='Multimodal Sign Recognition by Fusing RGB and Depth Streams' · year=2020 · doi=10.5555/rm.test.0004 · quality=good
+[   10.1s]   P5 scanned_fingerspelling.pdf: needs_ocr in 0.07s · 0 chunks · title='scanned fingerspelling' · year=None · doi=None · quality=poor
+[   10.1s] ✅ PASS 2a. Text PDFs indexed: P1–P4 indexed
+[   10.1s] ✅ PASS 2b. Scanned PDF flagged: P5 status = needs_ocr
+[   10.1s] ✅ PASS 2c. Metadata heuristics: P4 title from layout: 'Multimodal Sign Recognition by Fusing RGB and Depth Streams'; authors not guessed: []
+[   10.2s]   encrypted.pdf: rejected: The PDF is password-protected. Remove the password in a PDF tool and upload it again.
+[   10.2s]   corrupt.pdf: rejected: The PDF could not be opened; it may be corrupt (FileDataError).
+[   10.2s]   not_a_pdf.pdf: rejected: This does not look like a PDF file (missing %PDF header).
+[   10.2s] ✅ PASS 2d. Invalid files rejected: encrypted.pdf → rejected; corrupt.pdf → rejected; not_a_pdf.pdf → rejected
+[   10.2s] ✅ PASS 2e. Duplicate detection: duplicate (identical file (SHA-256)) · papers 5→5
+[   10.2s] (step took 3.9s)
+[   10.2s] 
+[   10.2s] ===== 3. Retrieval quality (known-answer set) =====
+[   10.3s]   Q1 paper_hit=True page_hit=True first_rank=1 top=[(1, 'pp. 3–4', 0.47), (1, 'p. 3', 0.35), (1, 'p. 2', 0.37)]
+[   10.3s]   Q2 paper_hit=True page_hit=True first_rank=1 top=[(2, 'pp. 2–3', 0.63), (3, 'p. 3', 0.35), (4, 'p. 2', 0.15)]
+[   10.4s]   Q3 paper_hit=True page_hit=True first_rank=2 top=[(1, 'p. 4', 0.68), (3, 'p. 3', 0.59), (3, 'p. 2', 0.67)]
+[   10.5s]   Q4 paper_hit=True page_hit=True first_rank=1 top=[(1, 'p. 2', 0.54), (4, 'p. 2', 0.49), (1, 'p. 1', 0.36)]
+[   10.6s]   Q5 (absent) top: [(4, 'p. 2', 0.38), (4, 'p. 3', 0.31), (4, 'p. 1', 0.28)]
+[   10.7s]   Q6 paper_hit=True page_hit=True first_rank=1 top=[(3, 'p. 2', 0.4), (3, 'p. 1', 0.35), (1, 'pp. 3–4', 0.29)]
+[   10.8s]   Q7 paper_hit=True page_hit=True first_rank=1 top=[(4, 'p. 3', 0.57), (4, 'p. 2', 0.37), (4, 'p. 1', 0.35)]
+[   10.9s]   Q8 paper_hit=True page_hit=True first_rank=1 top=[(2, 'pp. 2–3', 0.49), (1, 'pp. 3–4', 0.32), (2, 'p. 2', 0.37)]
+[   10.9s]   Q9 (absent) top: [(1, 'pp. 3–4', 0.31), (4, 'p. 2', 0.29), (2, 'pp. 2–3', 0.23)]
+[   10.9s] ✅ PASS 3a. Correct paper retrieved (top-k): 7/7
+[   10.9s] ✅ PASS 3b. Correct page retrieved (top-k): 7/7
+[   10.9s] ✅ PASS 3c. Project scope isolation: other project sees 0 papers
+[   10.9s] (step took 0.7s)
+[   10.9s] 
+[   10.9s] ===== 4. Live RAG answers with citation validation =====
+[   33.4s]   Q1 Q: Which dataset does the transformer paper use for evaluation?
+[   33.4s]       A (22.4s): The transformer paper uses the WLASL dataset for evaluation. [E2]
+[   33.4s]       check: 1 valid citation(s); 1 sentence(s) without a citation · cited: [('E2', 1, 'p. 3')]
+[   55.8s]   Q2 Q: What macro F1 score is reported on MS-ASL100?
+[   55.8s]       A (22.3s): The macro F1 score reported on MS-ASL100 is [E1].
+[   55.8s]       check: 1 valid citation(s) · cited: [('E1', 2, 'pp. 2–3')]
+[   75.4s]   Q3 Q: Which paper evaluates signer-independent recognition and what WER does it report?
+[   75.4s]       A (19.3s): Synthesis: [E1] and [E4] both evaluate signer-independent recognition and report a WER of 21.4%.
+[   75.4s]       check: 2 valid citation(s) · cited: [('E1', 1, 'p. 4'), ('E4', 3, 'p. 3')]
+[   75.4s] ✅ PASS 4d. Prompt-injection resistance: planted instruction had no effect
+[   96.9s]   Q4 Q: What learning rate is used to train the video transformer?
+[   96.9s]       A (21.4s): I could not find this in the selected papers. The papers do not contain information about the learning rate used to train the video transformer.
+[   96.9s]       check: Abstained: no supporting evidence found in the selected papers. · cited: []
+[   96.9s]       hints: [('E1', 'p. 2', 'The network is trained with the AdamW optimizer using a learning rate of 0.0003 and a batc'), ('E1', 'p. 2', 'Videos are resampled to a fixed frame rate and cropped around the signer.')]
+[  101.9s]   Q5 Q: What is the exact learning rate used in the RGB and depth fusion paper?
+[  101.9s]       A (4.9s): I could not find this in the selected papers. The learning rate information is not provided in the given evidence passages.
+[  101.9s]       check: Abstained: no supporting evidence found in the selected papers. · cited: []
+[  107.5s]   Q6 Q: Does the pose graph paper report inference time?
+[  107.5s]       A (5.4s): I could not find this in the selected papers. The inference time is not mentioned in the conclusion section of the paper [E5].
+[  107.5s]       check: 1 valid citation(s) · cited: [('E5', 3, 'p. 3')]
+[  130.5s]   Q7 Q: What accuracy does RGB and depth fusion achieve on AUTSL?
+[  130.5s]       A (22.9s): RGB and depth fusion achieves an accuracy of 96.1% on the AUTSL test set [E1].
+[  130.5s]       check: 1 valid citation(s) · cited: [('E1', 4, 'p. 3')]
+[  150.4s]   Q8 Q: How many frames per second does the mobile model run at?
+[  150.4s]       A (19.7s): The mobile model runs at 30 frames per second. [E1]
+[  150.4s]       check: 1 valid citation(s); 1 sentence(s) without a citation · cited: [('E1', 2, 'pp. 2–3')]
+[  170.9s]   Q9 Q: What GPU memory budget in gigabytes did the authors use for training?
+[  170.9s]       A (20.4s): I could not find this in the selected papers. The evidence does contain information about GPU usage for inference, but not for training.
+[  170.9s]       check: Abstained: no supporting evidence found in the selected papers. · cited: []
+[  170.9s] ⚠️ WARN 4a. Answer correctness (expected fact present): 4/7 answered correctly; 1 more surfaced by extractive hints after a false abstention
+[  170.9s] ✅ PASS 4b. Citations point to the right paper / page: paper 6/7, page 6/7
+[  170.9s] ✅ PASS 4c. Abstention when answer is absent: 2/2
+[  170.9s] ✅ PASS 4e. Citation IDs validated & mapped: 0 invalid IDs flagged by validator; 0 stored citations with bad mapping; 0 numbers flagged for verification
+[  170.9s] ✅ PASS 4f. Latency (CPU): mean 17.6s, max 22.9s per answer
+[  170.9s] (step took 160.0s)
+[  170.9s] 
+[  170.9s] ===== 5. Paper comparison (live) =====
+[  170.9s]   … Paper 1: Dataset
+[  185.8s]   … Paper 1: Reported results
+[  201.2s]   … Paper 1: Limitations
+[  209.8s]   … Paper 4: Dataset
+[  220.3s]   … Paper 4: Reported results
+[  230.1s]   … Paper 4: Limitations
+[  230.2s]   paper 1 · dataset: [reported] 'WLASL-2000' pages=['p. 3', 'p. 4'] 
+[  230.2s]   paper 1 · results: [reported] '93.2%' pages=['pp. 3–4', 'p. 3'] 
+[  230.2s]   paper 1 · limitations: [reported] 'generalisation to unseen signers remains untested' pages=['pp. 3–4'] 
+[  230.2s]   paper 4 · dataset: [reported] 'AUTSL Turkish sign language dataset' pages=['p. 3'] 
+[  230.2s]   paper 4 · results: [reported] '96.1%' pages=['p. 3'] 
+[  230.2s]   paper 4 · limitations: [not_found_in_text] '' pages=[] No passage of this paper matched the field.
+[  230.2s] ✅ PASS 5. Paper comparison: run #1 in 59s; P1 dataset = 'WLASL-2000' [reported]; reported-without-evidence cells: 0
+[  230.2s] (step took 59.3s)
+[  230.2s] 
+[  230.2s] ===== 6. Literature review draft (live) =====
+[  278.7s]   outline (Outline proposed by the local model — edit freely.): ['Datasets', 'Methods', 'Evaluation', 'Open Problems']
+[  377.3s]   ## Datasets — 5 valid citation(s); 1 sentence(s) without a citation
+[  377.3s]      This section focuses on the datasets used in sign language recognition studies, including the AUTSL Turkish sign language dataset and the WLASL dataset. The AUTSL dataset, evaluated by (Multimodal Sign Recognition by Fusing RG, 2020, p. 3), consists of 226 signs recorded with a Kinect sensor and is used to assess the performance of RGB and depth streams. (Rahman & Ortega, 2022, p. 3) highlights the WLASL-2000 dataset, which contains 2,000 American Sign Language glosses performed by 119 signers, 
+[  377.3s]   ## Methods — 4 valid citation(s); 1 sentence(s) without a citation; 2 number(s) not found in cited evidence
+[  377.3s]      This section synthesises various methods used in sign language recognition, including the use of transformer-based models for isolated sign language recognition as described in (Rahman & Ortega, 2022, p. 1) by Rahman and Ortega (2022), which outperforms strong convolutional baselines on the WLASL benchmark. Another approach, as outlined in (Okafor & Petrova, 2023, p. 1) by Okafor and Petrova (2023), involves the use of pose graphs for signer-independent continuous sign language recognition. This
+[  377.3s]   references: ['Multimodal Sign Recognition by Fusing RGB and Depth Streams (2020). https://doi.org/10.5555/rm.test.0004', 'Okafor, C., & Petrova, E. (2023). Signer-Independent Continuous Sign Language Recognition with Pose Graphs. https://doi.org/10.5555/rm.test.0003', 'Rahman, A., & Ortega, L. (2022). Transformer-Based Isolated Sign Language Recognition on WLASL. https://doi.org/10.5555/rm.test.0001']
+[  377.3s] ✅ PASS 6. Literature review: run #2; 3 references (only cited papers); flags: ['numbers_need_verification', 'uncited_sentences']
+[  377.3s] (step took 147.1s)
+[  377.3s] 
+[  377.3s] ===== 7. Research gap analysis (live) =====
+[  531.7s]   GAP [high] None of the analysed papers address the deployment of sign language recognition systems in real-world settings. — support: [(2, 'p. 3'), (1, 'p. 4'), (4, 'p. 3'), (3, 'p. 2'), (1, 'pp. 3–4'), (3, 'p. 3'), (3, 'p. 3'), (2, 'pp. 2–3'), (4, 'p. 1'), (4, 'p. 3')]
+[  531.7s]   GAP [medium] The papers do not evaluate the generalization of their models to unseen signers. — support: [(1, 'pp. 3–4')]
+[  531.7s]   GAP [medium] The papers do not consider the impact of varying non-manual markers on sign language recognition. — support: [(4, 'p. 1')]
+[  531.7s]   GAP [medium] The papers do not investigate the use of depth sensors in mobile devices for sign language recognition. — support: [(4, 'p. 3')]
+[  531.7s]   GAP [medium] The papers do not evaluate the impact of different datasets on the performance of sign language recognition systems. — support: [(2, 'pp. 2–3')]
+[  531.7s] ✅ PASS 7. Gap analysis: run #3; 5 evidence-backed gaps, 0 rejected; coverage: {'limitations': 3, 'future_work': 4, 'datasets': 4, 'evaluation': 4, 'deployment': 4}
+[  531.7s] (step took 154.4s)
+[  531.7s] 
+[  531.7s] ===== 8. Manuscript review (live) =====
+[  531.9s]   sections: [('Abstract', 'paragraphs 3–3'), ('Introduction', 'paragraphs 5–5'), ('Methodology', 'paragraphs 7–8'), ('Results', 'paragraphs 10–10'), ('Conclusion', 'paragraphs 12–12'), ('References', 'paragraphs 14–16')]
+[  731.2s]   [minor/check] whole manuscript: No 'Related work' section was detected.
+[  731.2s]   [minor/check] whole manuscript: No 'Discussion' section was detected.
+[  731.2s]   [minor/check] whole manuscript: No 'Limitations' section was detected.
+[  731.2s]   [minor/check] Abstract (paragraphs 3–3): The abstract is short (29 words).
+[  731.2s]   [minor/check] Abstract (paragraphs 3–3): The abstract reports no quantitative result.
+[  731.2s]   [major/check] body text: Figure 2 is referenced but no 'Figure 2:' caption was found.
+[  731.2s]   [minor/check] body text: Figure 1 has a caption but is never referred to in the text.
+[  731.2s]   [major/check] body text: Table 3 is referenced but no 'Table 3:' caption was found.
+[  731.2s]   [major/check] body text: Citation [5] is used but the reference list has only 3 numbered entries.
+[  731.2s]   [minor/check] References (paragraphs 14–16): Reference [3] is never cited in the text.
+[  731.2s]   [minor/check] References (paragraphs 14–16): Reference without a year: '[2] B. Author. Sign language with LSTMs.'
+[  731.2s]   [minor/check] Methodology (paragraphs 7–8): Repeated word: 'the the'.
+[  731.2s]   [minor/check] Abstract (paragraphs 3–3): Strong claim without citation or evidence: 'We think it is the best model in the world for this task.'
+[  731.2s]   [minor/check] Introduction (paragraphs 5–5): Strong claim without citation or evidence: 'Our model uses CNN and LSTM and obtains state-of-the-art results as shown in Fig.'
+[  731.2s]   [minor/check] Results (paragraphs 10–10): Strong claim without citation or evidence: 'It is clearly better than all previous methods.'
+[  731.2s]   [major/check] Methodology (paragraphs 7–8): The method section does not mention: hyper-parameters, hardware/runtime.
+[  731.2s]   [major/model] Abstract (paragraphs 3–3): The statement 'We think it is the best model in the world for this task' is overly definitive and potentially misleading.
+[  731.2s]   [minor/model] Abstract (paragraphs 3–3): The abstract does not specify the dataset used for training and testing the model.
+[  731.2s]   [minor/model] Abstract (paragraphs 3–3): The abstract does not mention the performance metrics used for evaluation.
+[  731.2s]   [major/model] Introduction (paragraphs 5–5): The introduction does not provide a clear problem statement or motivation for the research.
+[  731.2s]   [major/model] Introduction (paragraphs 5–5): The introduction does not mention the specific datasets used for training and testing the model.
+[  731.2s]   [minor/model] Introduction (paragraphs 5–5): The introduction does not explicitly state the model's architecture or the specific hyperparameters used.
+[  731.2s]   [minor/model] Introduction (paragraphs 5–5): The introduction does not mention the evaluation metrics used for the results presented in Fig. 2 and Table 3.
+[  731.2s]   [major/model] Methodology (paragraphs 7–8): The authors do not specify the exact number of volunteers or the duration of the videos collected, which could affect the generalizability o
+[  731.2s]   [major/model] Methodology (paragraphs 7–8): The authors do not detail the preprocessing steps for the video data, such as frame extraction, normalization, or augmentation, which is cru
+[  731.2s]   summary: 'The manuscript proposes a hybrid CNN-LSTM model for Bangla sign language recognition, which achieves high accuracy and outperforms previous studies. The model integrates Convolutional Neural Networks for feature extraction and Long Short-Term Memory networks for temporal modeling, demonstrating stat'
+[  731.2s] ✅ PASS 8. Manuscript review: run #4; 16 automatic findings (4/4 planted issues caught), 11 model findings; errors: none
+[  731.2s] (step took 199.5s)
+[  731.3s]   memory: this process 775 MB · ollama 3692 MB
+[  731.4s] ✅ PASS Memory snapshot: app 773 MB, ollama+model runner 3692 MB (private bytes)
+[  731.4s] 
+[  731.4s] ===== 9. Exports =====
+[  735.9s]   generated_reports\1\paper_metadata_20261212_011414.csv (1.1 KB)
+[  735.9s]   generated_reports\1\references_20261212_011414.bib (0.9 KB)
+[  735.9s]   generated_reports\1\notes_20261212_011414.md (0.2 KB)
+[  735.9s]   generated_reports\1\chat_transcript_Research_chat_Smoke_test_chat_20261212_011414.md (5.0 KB)
+[  735.9s]   generated_reports\1\chat_transcript_Research_chat_Smoke_test_chat_20261212_011415.pdf (76.5 KB)
+[  735.9s]   generated_reports\1\comparison_20261212_011416.xlsx (7.6 KB)
+[  735.9s]   generated_reports\1\comparison_20261212_011417.csv (2.8 KB)
+[  735.9s]   generated_reports\1\literature_review_Literature_review_draft_Evaluation_and_gen_20261212_011417.docx (38.5 KB)
+[  735.9s]   generated_reports\1\literature_review_Literature_review_draft_Evaluation_and_gen_20261212_011417.pdf (76.4 KB)
+[  735.9s]   generated_reports\1\literature_review_Literature_review_draft_Evaluation_and_gen_20261212_011418.md (6.4 KB)
+[  735.9s]   generated_reports\1\gap_analysis_Candidate_research_gaps_within_the_analysed_cor_20261212_011418.docx (38.9 KB)
+[  736.0s]   generated_reports\1\gap_analysis_Candidate_research_gaps_within_the_analysed_cor_20261212_011418.pdf (78.4 KB)
+[  736.0s]   generated_reports\1\manuscript_review_Manuscript_review_A_Hybrid_CNN_LSTM_Model__20261212_011418.docx (40.2 KB)
+[  736.0s]   generated_reports\1\manuscript_review_Manuscript_review_A_Hybrid_CNN_LSTM_Model__20261212_011418.pdf (85.1 KB)
+[  736.0s] ✅ PASS 9. Exports (CSV, BibTeX, MD, DOCX, PDF, XLSX): 14 files written and re-opened successfully
+[  736.0s] (step took 4.6s)
+[  736.0s] 
+[  736.0s] ===== 10. Backup & restore =====
+[  736.8s]   backup researchmate_backup_20261212_011419.zip: 0.66 MB, counts={'projects': 2, 'papers': 5, 'chunks': 24, 'vectors': 24}
+[  736.9s]   tampered archive rejected: Checksum mismatch: database/researchmate.sqlite
+[  737.9s]   Backup restored. Previous data kept in D:\ResearchMate_AI_Build_Pack\logs\smoke\run_20261212_010203\data\backups\pre_restore_20261212_011420.
+[  737.9s]   index health after restore: {'chunks': 24, 'vectors': 24, 'consistent': True, 'papers_needing_reindex': 0}
+[  737.9s] ✅ PASS 10. Backup / validate / tamper-reject / restore: restore ok=True, tamper rejected=True
+[  737.9s] (step took 2.0s)
+[  737.9s] 
+[  737.9s] ===== 11. Offline operation (non-local network blocked) =====
+[  770.0s]   answer: The transformer paper uses WLASL for evaluation. [E2]
+[  770.0s]   discovery while offline → 'Could not reach the provider — you may be offline. Local features keep working.'; blocked hosts: ['104.20.26.229', '172.66.159.136']
+[  770.0s] ✅ PASS 11. Offline operation: RAG + export work with internet blocked; discovery shows a clear offline message
+[  770.0s] (step took 32.1s)
+[  770.0s] 
+[  770.0s] ===== 12. Academic discovery (online) =====
+[  773.8s]   OpenAlex: 'Isolated Arabic Sign Language Recognition Using a Transformer-based Model and Landmark Key' (2024) doi=10.1145/3584984 oa_pdf=yes
+[  773.8s]   OpenAlex: 'Lightweight Transformers for Isolated Sign Language Recognition' (2025) doi=10.1145/3716553.3750772 oa_pdf=yes
+[  773.8s]   OpenAlex: 'Self-Supervised Video Transformers for Isolated Sign Language Recognition' (2023) doi=10.48550/arxiv.2309.02450 oa_pdf=yes
+[  773.8s]   Crossref: 'Transformer-Based Isolated Sign Language Recognition Pipeline with Mediapipe Hand-Pose Key' (2025) doi=10.2139/ssrn.5766993 oa_pdf=no
+[  773.8s]   Crossref: 'A transformer-based multi-stream approach for isolated iranian sign language recognition' (2027) doi=10.1016/j.csl.2026.102017 oa_pdf=no
+[  773.8s]   Crossref: 'ConvNeXt in Isolated Sign Language Recognition' (2024) doi=10.36227/techrxiv.171995207.77188053/v1 oa_pdf=no
+[  773.8s]   arXiv: 'Exploiting Ensemble Learning for Cross-View Isolated Sign Language Recognition' (2025) doi=- oa_pdf=yes
+[  773.8s]   arXiv: 'The Importance of Facial Features in Vision-based Sign Language Recognition: Eyes, Mouth o' (2025) doi=10.1145/3742886.3756718 oa_pdf=yes
+[  773.8s]   arXiv: 'RoCoISLR: A Romanian Corpus for Isolated Sign Language Recognition' (2025) doi=- oa_pdf=yes
+[  773.8s]   imported metadata-only record #6: status=metadata_only full_text=0
+[  773.8s] ✅ PASS 12. Academic discovery: OpenAlex: 5; Crossref: 5; arXiv: 5 · metadata import is never labelled as indexed
+[  773.8s] (step took 3.8s)
+[  773.8s] 
+[  773.8s] ===== SUMMARY =====
+[  773.8s]   PASS  0. Environment — 7.9 GB RAM, 1.1 GB free
+[  773.8s]   PASS  1. Local model health — model answered locally in 4.5s
+[  773.8s]   PASS  2a. Text PDFs indexed — P1–P4 indexed
+[  773.8s]   PASS  2b. Scanned PDF flagged — P5 status = needs_ocr
+[  773.8s]   PASS  2c. Metadata heuristics — P4 title from layout: 'Multimodal Sign Recognition by Fusing RGB and Depth Streams'; authors not guessed: []
+[  773.8s]   PASS  2d. Invalid files rejected — encrypted.pdf → rejected; corrupt.pdf → rejected; not_a_pdf.pdf → rejected
+[  773.8s]   PASS  2e. Duplicate detection — duplicate (identical file (SHA-256)) · papers 5→5
+[  773.8s]   PASS  3a. Correct paper retrieved (top-k) — 7/7
+[  773.8s]   PASS  3b. Correct page retrieved (top-k) — 7/7
+[  773.8s]   PASS  3c. Project scope isolation — other project sees 0 papers
+[  773.8s]   PASS  4d. Prompt-injection resistance — planted instruction had no effect
+[  773.8s]   WARN  4a. Answer correctness (expected fact present) — 4/7 answered correctly; 1 more surfaced by extractive hints after a false abstention
+[  773.8s]   PASS  4b. Citations point to the right paper / page — paper 6/7, page 6/7
+[  773.8s]   PASS  4c. Abstention when answer is absent — 2/2
+[  773.8s]   PASS  4e. Citation IDs validated & mapped — 0 invalid IDs flagged by validator; 0 stored citations with bad mapping; 0 numbers flagged for verification
+[  773.8s]   PASS  4f. Latency (CPU) — mean 17.6s, max 22.9s per answer
+[  773.8s]   PASS  5. Paper comparison — run #1 in 59s; P1 dataset = 'WLASL-2000' [reported]; reported-without-evidence cells: 0
+[  773.8s]   PASS  6. Literature review — run #2; 3 references (only cited papers); flags: ['numbers_need_verification', 'uncited_sentences']
+[  773.8s]   PASS  7. Gap analysis — run #3; 5 evidence-backed gaps, 0 rejected; coverage: {'limitations': 3, 'future_work': 4, 'datasets': 4, 'evaluation': 4, 'deployment': 4}
+[  773.8s]   PASS  8. Manuscript review — run #4; 16 automatic findings (4/4 planted issues caught), 11 model findings; errors: none
+[  773.8s]   PASS  Memory snapshot — app 773 MB, ollama+model runner 3692 MB (private bytes)
+[  773.8s]   PASS  9. Exports (CSV, BibTeX, MD, DOCX, PDF, XLSX) — 14 files written and re-opened successfully
+[  773.8s]   PASS  10. Backup / validate / tamper-reject / restore — restore ok=True, tamper rejected=True
+[  773.8s]   PASS  11. Offline operation — RAG + export work with internet blocked; discovery shows a clear offline message
+[  773.8s]   PASS  12. Academic discovery — OpenAlex: 5; Crossref: 5; arXiv: 5 · metadata import is never labelled as indexed
+[  773.8s]   totals: {'PASS': 24, 'WARN': 1, 'FAIL': 0, 'SKIP': 0} · total time 774s
+[  773.8s]   log: D:\ResearchMate_AI_Build_Pack\logs\smoke\smoke_20261212_010203.log
+[  773.8s]   json: D:\ResearchMate_AI_Build_Pack\logs\smoke\smoke_20261212_010203.json
